@@ -1,0 +1,26 @@
+diff --git a/crates/platform/src/linux.rs b/crates/platform/src/linux.rs
+--- a/crates/platform/src/linux.rs
++++ b/crates/platform/src/linux.rs
+@@ -48,7 +48,7 @@
+
+ /// Arke's application id (reverse DNS, as freedesktop.org names apps): its windows' app id on
+ /// Wayland and the name of its desktop entry, [`DESKTOP_ID`].
+-pub const APP_ID: &str = "io.github.koimsurai.Arke";
++pub const APP_ID: &str = "arke_arke";
+
+ /// Arke's desktop file id: its entry in `~/.local/share/applications`, which `mimeapps.list`
+ /// names when Arke opens folders (`folder_handler.rs`).
+diff --git a/crates/platform/src/paths.rs b/crates/platform/src/paths.rs
+--- a/crates/platform/src/paths.rs
++++ b/crates/platform/src/paths.rs
+@@ -99,6 +99,10 @@
+ pub fn home() -> PathBuf {
+     #[cfg(windows)]
+     let (var, root) = ("USERPROFILE", "C:\\");
++    #[cfg(target_os = "linux")]
++    if let Some(home) = std::env::var_os("SNAP_REAL_HOME").filter(|path| !path.is_empty()) {
++        return PathBuf::from(home);
++    }
+     #[cfg(not(windows))]
+     let (var, root) = ("HOME", "/");
+     std::env::var_os(var).map_or_else(|| PathBuf::from(root), PathBuf::from)

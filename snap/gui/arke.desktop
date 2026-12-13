@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Name=Arke
+GenericName=File Manager
+Comment=Browse and manage your files
+Exec=arke %U
+Icon=${SNAP}/meta/gui/arke.png
+Terminal=false
+Categories=System;FileTools;FileManager;
+StartupNotify=true
+StartupWMClass=arke_arke
+Actions=new-window;
+
+[Desktop Action new-window]
+Name=New Window
+Exec=arke --new-window %U

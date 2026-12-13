@@ -1,0 +1,91 @@
+name: arke
+base: core26
+version: '0.13.0-rc.1'
+title: Arke
+icon: snap/gui/arke.png
+summary: Browse and organize files with tabs and previews
+description: |
+  Arke is a file manager with tabs, split panes, file previews, archive
+  browsing and search. This snap builds the upstream Linux preview.
+
+  Browse visible files in your home directory. To access mounted USB
+  drives or SD cards, connect removable storage:
+
+    sudo snap connect arke:removable-media
+
+  To save remote connection credentials in your desktop keyring:
+
+    sudo snap connect arke:password-manager-service
+
+  Administrator actions, whole-system indexing and replacing the desktop's
+  default file manager are unavailable.
+license: AGPL-3.0-only
+grade: stable
+confinement: strict
+website: https://github.com/Koimsurai/Arke
+source-code:
+  - https://github.com/Koimsurai/Arke
+  - https://github.com/sidalit/arke-snap
+issues:
+  - https://github.com/Koimsurai/Arke/issues
+  - https://github.com/sidalit/arke-snap/issues
+contact: https://github.com/sidalit/arke-snap/issues
+
+platforms:
+  amd64:
+  arm64:
+
+apps:
+  arke:
+    command: bin/arke
+    extensions: [gnome]
+    environment:
+      ARKE_NO_FOLDER_HANDLER: '1'
+    plugs:
+      - audio-playback
+      - home
+      - network
+      - password-manager-service
+      - removable-media
+      - unity7
+
+parts:
+  arke:
+    plugin: rust
+    source: https://github.com/Koimsurai/Arke.git
+    source-tag: v$SNAPCRAFT_PROJECT_VERSION
+    source-depth: 1
+    rust-channel: '1.100.0'
+    rust-ignore-toolchain-file: true
+    build-packages:
+      - build-essential
+      - libasound2-dev
+      - libfontconfig-dev
+      - libfreetype-dev
+      - libgstreamer-plugins-base1.0-dev
+      - libgstreamer1.0-dev
+      - libssl-dev
+      - libvulkan-dev
+      - libwayland-dev
+      - libx11-xcb-dev
+      - libxcb1-dev
+      - libxkbcommon-x11-dev
+      - libzstd-dev
+      - pkg-config
+    build-environment:
+      - ARKE_UNPORTED: '1'
+      - ARKE_VERSION: $SNAPCRAFT_PROJECT_VERSION
+      - CARGO_PROFILE_RELEASE_LTO: thin
+    stage-packages:
+      - libxkbcommon-x11-0
+    override-pull: |
+      craftctl default
+      patch -p1 < "$CRAFT_PROJECT_DIR/snap/patches/desktop-integration.patch"
+    override-build: |
+      cargo build --locked --release --jobs "$CRAFT_PARALLEL_BUILD_COUNT" \
+        -p arke-app -p arke-video-host
+      install -Dm755 target/release/arke target/release/arke-video-host -t "$CRAFT_PART_INSTALL/bin"
+      install -Dm644 LICENSE NOTICE THIRD_PARTY_LICENSES.md THIRD_PARTY_NOTICES.md \
+        -t "$CRAFT_PART_INSTALL/usr/share/doc/arke"
+      install -Dm644 "$CRAFT_PROJECT_DIR/snap/gui/arke.png" \
+        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/256x256/apps/arke_arke.png"
