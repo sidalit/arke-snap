@@ -12,7 +12,7 @@
 [![Maintainer: sidaliteir](https://img.shields.io/badge/Maintainer-sidaliteir-2C8C3C?logo=snapcraft&logoColor=white)](https://snapcraft.io/publisher/sidaliteir)
 ![Architectures: amd64 and arm64](https://img.shields.io/badge/Architectures-amd64%20%7C%20arm64-2C8C3C?logo=linux&logoColor=white)
 
-[Getting Started](#getting-started) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
+[Getting Started](#getting-started) · [Configure](#configure) · [Limitations](#limitations) · [Build](#build) · [Support](#support) · [License](#license)
 
 Unofficial snap packaging for [Arke](https://github.com/Koimsurai/Arke), a GPU-rendered file manager.
 
@@ -34,6 +34,10 @@ Launch Arke from your application menu. Settings are managed in the app.
 | --- | --- |
 | Mounted removable media | `sudo snap connect arke:removable-media` |
 | Save passwords in your desktop keyring | `sudo snap connect arke:password-manager-service` |
+
+## Configure
+
+There are no `snap set` options.
 
 ## Limitations
 
