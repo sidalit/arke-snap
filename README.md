@@ -58,4 +58,4 @@ snapcraft pack
 
 ## License
 
-Snap packaging is licensed under [MIT](LICENSE). The Arke source changes in `snap/patches/` follow [Arke's license](https://github.com/Koimsurai/Arke/blob/v0.13.0-rc.1/LICENSE).
+Snap packaging: [MIT](https://github.com/sidalit/arke-snap/blob/main/LICENSE). The Arke source changes in `snap/patches/` follow [Arke's license](https://github.com/Koimsurai/Arke/blob/v0.13.0-rc.1/LICENSE).
