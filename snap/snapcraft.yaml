@@ -6,19 +6,26 @@ icon: snap/gui/arke.png
 summary: Browse and organize files with tabs and previews
 description: |
   Arke is a file manager with tabs, split panes, file previews, archive
-  browsing and search. This snap builds the upstream Linux preview.
+  browsing and search.
 
-  Browse visible files in your home directory. To access mounted USB
-  drives or SD cards, connect removable storage:
+  **Getting started**
 
-    sudo snap connect arke:removable-media
+  Open Arke from your application menu to browse your home directory.
+  Settings are managed in the app.
 
-  To save remote connection credentials in your desktop keyring:
+  **Access**
 
-    sudo snap connect arke:password-manager-service
+  Arke can open the visible files in your home directory. Administrator
+  actions and searching the whole system are unavailable.
 
-  Administrator actions, whole-system indexing and replacing the desktop's
-  default file manager are unavailable.
+  To also open files on USB drives and other removable media (/media, /mnt),
+  run:
+
+     sudo snap connect arke:removable-media
+
+  To save passwords for remote connections in your desktop keyring, run:
+
+     sudo snap connect arke:password-manager-service
 license: AGPL-3.0-only
 grade: stable
 confinement: strict
